@@ -10,7 +10,7 @@
   },
   "scripts": {
     "collect": "node src/cli.mjs collect",
-    "demo": "node src/cli.mjs collect --demo --db reports/demo.sqlite",
+    "demo": "node src/cli.mjs collect --demo --db reports/demo.sqlite && node src/cli.mjs export --format html --out reports/demo-dashboard.html --db reports/demo.sqlite",
     "test": "node --test tests/*.test.mjs",
     "check": "node --check src/*.mjs",
     "start": "node src/render.mjs"
