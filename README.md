@@ -9,7 +9,7 @@
 | Platform adapters | Linux reads `systemd-analyze` when available; Windows and macOS limitations are reported clearly rather than guessed. |
 | History and comparison | Local SQLite snapshots support boot history, averages, medians, and a conservative 90-second review threshold. |
 | Contributors | Records startup contributors only where the operating system exposes safe data. |
-| Export | Writes JSON/CSV only to a user-selected local path. |
+| Export | Writes JSON, CSV, or a self-contained interactive HTML dashboard only to a user-selected local path. |
 
 ## Local Linux and Windows use
 
@@ -21,8 +21,11 @@ Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted web
 | Collect supported local data | `./run-local.sh collect --db data/boot.sqlite` | `run-local.cmd collect --db data\boot.sqlite` |
 | Review diagnosis | `./run-local.sh report --db data/boot.sqlite` | `run-local.cmd report --db data\boot.sqlite` |
 | Export history | `./run-local.sh export --format csv --out reports/boots.csv --db data/boot.sqlite` | `run-local.cmd export --format csv --out reports\boots.csv --db data\boot.sqlite` |
+| Export interactive dashboard | `./run-local.sh export --format html --out reports/boot-dashboard.html --db data/boot.sqlite` | `run-local.cmd export --format html --out reports\boot-dashboard.html --db data\boot.sqlite` |
 
 Use `--demo` to explore simulated records without collecting local system data. This tool does not schedule or install a background process; run `collect` when you choose to record a snapshot.
+
+The HTML dashboard embeds the chosen local history and offers source and review-threshold filters in the browser. It shows summary cards, investigation prompts, and observed contributors but does not recollect system data or perform any optimizer action.
 
 ## Validation
 

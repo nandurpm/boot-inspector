@@ -6,3 +6,4 @@
 - [x] Add portable Linux and Windows commands, mock demo data, safety documentation, and automated tests.
 - [x] Validate the CLI, create a private GitHub repository, and push the completed project.
 - [x] Correct decimal systemd-duration parsing and rerun the diagnostic test suite.
+- [x] Add a self-contained interactive HTML diagnostic dashboard export for collected boot history.
