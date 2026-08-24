@@ -1,0 +1,40 @@
+# Boot Inspector
+
+**Boot Inspector** is a portable, local-only diagnostic CLI for collecting and comparing boot/startup observations where an operating system exposes them. It records snapshots in a user-selected SQLite database, reports slow-boot patterns, lists available startup contributors, and produces investigation guidance.
+
+> **Diagnostic only:** Boot Inspector never disables services, startup items, drivers, or applications. Recommendations are prompts for investigation, not automated optimization instructions.
+
+| Capability | Behavior |
+|---|---|
+| Platform adapters | Linux reads `systemd-analyze` when available; Windows and macOS limitations are reported clearly rather than guessed. |
+| History and comparison | Local SQLite snapshots support boot history, averages, medians, and a conservative 90-second review threshold. |
+| Contributors | Records startup contributors only where the operating system exposes safe data. |
+| Export | Writes JSON/CSV only to a user-selected local path. |
+
+## Local Linux and Windows use
+
+Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted website or native installer, so it has no Manus domain.
+
+| Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
+|---|---|---|
+| Demo collection | `./run-local.sh collect --demo --db data/demo.sqlite` | `run-local.cmd collect --demo --db data\demo.sqlite` |
+| Collect supported local data | `./run-local.sh collect --db data/boot.sqlite` | `run-local.cmd collect --db data\boot.sqlite` |
+| Review diagnosis | `./run-local.sh report --db data/boot.sqlite` | `run-local.cmd report --db data\boot.sqlite` |
+| Export history | `./run-local.sh export --format csv --out reports/boots.csv --db data/boot.sqlite` | `run-local.cmd export --format csv --out reports\boots.csv --db data\boot.sqlite` |
+
+Use `--demo` to explore simulated records without collecting local system data. This tool does not schedule or install a background process; run `collect` when you choose to record a snapshot.
+
+## Validation
+
+```bash
+pnpm install
+pnpm test
+pnpm check
+pnpm demo
+```
+
+The tests cover boot parsing, duration validation, review thresholds, local SQLite persistence, malformed input, and unsupported-platform behavior.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

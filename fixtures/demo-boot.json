@@ -1,0 +1,1 @@
+{"observedAt":"2026-08-24T06:00:00.000Z","bootedAt":"2026-08-24T05:58:25.000Z","durationSeconds":95,"contributors":[{"name":"demo-indexer.service","seconds":22,"category":"systemd service"},{"name":"Demo cloud sync","seconds":14,"category":"startup item"}]}
