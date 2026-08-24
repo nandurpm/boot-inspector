@@ -25,7 +25,7 @@ Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted web
 
 Use `--demo` to explore simulated records without collecting local system data. This tool does not schedule or install a background process; run `collect` when you choose to record a snapshot.
 
-The HTML dashboard embeds the chosen local history and offers source and review-threshold filters in the browser. It shows summary cards, investigation prompts, and observed contributors but does not recollect system data or perform any optimizer action.
+The HTML dashboard embeds the chosen local history and offers source and review-threshold filters in the browser. It also provides keyword search and review/info severity filters across embedded boot observations, investigation prompts, and contributors. It shows summary cards, investigation prompts, and observed contributors but does not recollect system data or perform any optimizer action.
 
 ## Validation
 
