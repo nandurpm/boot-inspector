@@ -1,1 +1,21 @@
-{"name":"boot-inspector","version":"1.0.0","private":true,"type":"module","license":"MIT","description":"Local-only boot and startup diagnostics.","bin":{"boot-inspector":"./src/cli.mjs"},"scripts":{"collect":"node src/cli.mjs collect","demo":"node src/cli.mjs collect --demo --db reports/demo.sqlite","test":"node --test tests/*.test.mjs","check":"node --check src/*.mjs"},"engines":{"node":">=22"}}
+{
+  "name": "boot-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Local-only boot and startup diagnostics.",
+  "bin": {
+    "boot-inspector": "./src/cli.mjs"
+  },
+  "scripts": {
+    "collect": "node src/cli.mjs collect",
+    "demo": "node src/cli.mjs collect --demo --db reports/demo.sqlite",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/*.mjs",
+    "start": "node src/render.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
