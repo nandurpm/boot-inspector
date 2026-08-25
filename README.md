@@ -41,3 +41,9 @@ The tests cover boot parsing, duration validation, review thresholds, local SQLi
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://boot-inspector.onrender.com](https://boot-inspector.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://boot-inspector.onrender.com -->
