@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/*
+ * ============================================================
+ * FILE: cli.mjs
+ * PURPOSE: Implements Boot Inspector's command-line interface and coordinates validation, persistence, report generation, and local serving.
+ * ============================================================
+ */
+
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { collectDemo, collectPlatform } from "./adapters.mjs";

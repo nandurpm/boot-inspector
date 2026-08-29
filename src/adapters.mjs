@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: adapters.mjs
+ * PURPOSE: Collects supported platform observations for Boot Inspector and provides explicit safe fallbacks where collection is unavailable.
+ * ============================================================
+ */
+
 import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";

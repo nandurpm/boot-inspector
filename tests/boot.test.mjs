@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: boot.test.mjs
+ * PURPOSE: Exercises Boot Inspector's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import { mkdtemp,rm } from "node:fs/promises";import { tmpdir } from "node:os";import { join } from "node:path";import test from "node:test";import { collectPlatform } from "../src/adapters.mjs";import { normalizeBoot,parseSystemdTime,recommendations,summarizeBoots } from "../src/normalize.mjs";import { BootStore } from "../src/store.mjs";
 import { bootDashboardHtml } from "../src/dashboard.mjs";
 test("parses systemd boot durations",()=>{assert.equal(parseSystemdTime("Startup finished in 2.5s (kernel) + 1min 3.2s (userspace)."),65.7);});

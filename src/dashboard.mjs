@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: dashboard.mjs
+ * PURPOSE: Builds Boot Inspector's dashboard view model, summary presentation, and interactive HTML report.
+ * ============================================================
+ */
+
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[character])); }
 function seconds(value) { return Number.isFinite(value) ? `${Number(value).toFixed(1)} s` : "Unavailable"; }
 

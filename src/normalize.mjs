@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: normalize.mjs
+ * PURPOSE: Normalizes platform-specific observations into Boot Inspector's stable records and derives summaries or recommendations.
+ * ============================================================
+ */
+
 export const SLOW_BOOT_SECONDS = 90;
 export function parseSystemdTime(text) { const match = String(text).match(/Startup finished in\s+(.+)$/im); if (!match) return null; return [...match[1].matchAll(/([\d.]+)(ms|s|min)/g)].reduce((sum, part) => sum + Number(part[1]) * ({ ms: .001, s: 1, min: 60 }[part[2]] ?? 0), 0) || null; }
 export function normalizeBoot(raw, source = "unknown") { const durationSeconds = Number(raw.durationSeconds); if (!Number.isFinite(durationSeconds) || durationSeconds < 0 || durationSeconds > 36000) throw new Error("Boot duration is malformed."); return { observedAt: raw.observedAt ?? new Date().toISOString(), bootedAt: raw.bootedAt ?? null, durationSeconds, source, contributors: Array.isArray(raw.contributors) ? raw.contributors.filter(item => item && typeof item.name === "string").map(item => ({ name: item.name, seconds: Number(item.seconds) || 0, category: item.category ?? "startup item" })) : [] }; }
