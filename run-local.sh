@@ -1,3 +1,3 @@
 #!/usr/bin/env sh
 set -eu
-node scripts/run-local.mjs "$@"
+node "$(dirname "$0")/scripts/run-local.mjs" "$@"

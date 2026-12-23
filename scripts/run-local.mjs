@@ -1,2 +1,6 @@
 import { spawn } from "node:child_process";
-const child=spawn(process.execPath,["src/cli.mjs",...process.argv.slice(2)],{stdio:"inherit"});child.on("exit",code=>process.exit(code??0));
+import { fileURLToPath } from "node:url";
+const cli = fileURLToPath(new URL("../src/cli.mjs", import.meta.url));
+const child = spawn(process.execPath, [cli, ...process.argv.slice(2)], { stdio: "inherit" });
+child.on("error", error => { console.error(error.message); process.exitCode = 1; });
+child.on("exit", (code, signal) => { process.exitCode = code ?? (signal ? 1 : 0); });
