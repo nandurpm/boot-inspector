@@ -13,7 +13,7 @@
 
 ## Local Linux and Windows use
 
-Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted website or native installer, so it has no Manus domain.
+Install **Node.js 22.13+** and pnpm. This is a portable local CLI, not a hosted website or native installer, so it has no Manus domain.
 
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
@@ -36,7 +36,7 @@ pnpm check
 pnpm demo
 ```
 
-The tests cover boot parsing, duration validation, review thresholds, local SQLite persistence, malformed input, and unsupported-platform behavior.
+The tests cover boot parsing without double-counting, duration validation, review thresholds, local SQLite persistence and atomicity, safe export handling, the synthetic-only hosted report, malformed input, and unsupported-platform behavior.
 
 ## License
 
@@ -53,7 +53,7 @@ A responsive, synthetic/demo report is available at [https://boot-inspector.onre
 
 ### Install
 
-Use Node.js 22 or newer, clone this repository, and install its dependencies:
+Use Node.js 22.13 or newer, clone this repository, and install its dependencies:
 
 ```bash
 git clone https://github.com/nandurpm/boot-inspector.git
@@ -63,13 +63,13 @@ pnpm install
 
 ### Open it locally
 
-Start the local web/report server:
+Start the local synthetic demo web server:
 
 ```bash
 pnpm start
 ```
 
-Then open the URL printed by the terminal. The production report hosts use http://localhost:4080 unless a different PORT value is set. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
+Then open `http://127.0.0.1:4080` (or the port printed by the terminal). The local demo server listens only on loopback; Render uses its platform-provided `PORT` and all-interface binding. The server always renders the checked-in synthetic fixture and never reads or serves your saved report files. To inspect your own report, export it with the CLI and open the HTML file locally. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
 
 
 ### Use the hosted version

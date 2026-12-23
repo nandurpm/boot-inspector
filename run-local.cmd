@@ -1,2 +1,2 @@
 @echo off
-node scripts\run-local.mjs %*
+node "%~dp0scripts\run-local.mjs" %*
